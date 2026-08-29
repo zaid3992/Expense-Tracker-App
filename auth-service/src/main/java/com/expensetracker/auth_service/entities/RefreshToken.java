@@ -1,0 +1,30 @@
+package com.expensetracker.auth_service.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.Instant;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "tokens")
+public class RefreshToken {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    private String token;
+
+    private Instant expiryDate;
+
+    @OneToOne
+    @JoinColumn(name = "refresh_token_user_id") // owning side
+    private UserInfo userInfo;
+}
